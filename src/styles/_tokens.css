@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Semantic Design Tokens — Modern Minimal Editorial + Bento Grid
+   Dark-first default with accessible Light mode support (WCAG AA+)
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-canvas: #0a0b0d;
+  --surface-elevated: #111318;
+  --surface-card: #151820;
+  --surface-card-hover: #1b1f29;
+  --surface-glass: rgb(17 19 24 / 0.78);
+
+  /* Typography colors */
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a8b8;
+  --text-muted: #767f92;
+
+  /* Borders */
+  --border-subtle: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+
+  /* Editorial Accent (Restrained Emerald) */
+  --accent-primary: #34d399;
+  --accent-primary-hover: #6ee7b7;
+  --accent-surface: rgb(52 211 153 / 0.12);
+  --accent-contrast: #06281e;
+
+  /* Status */
+  --status-success: #34d399;
+  --status-danger: #f87171;
+
+  /* Elevation & Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.45);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-canvas: #faf9f6;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-card-hover: #f3f2ee;
+  --surface-glass: rgb(250 249 246 / 0.82);
+
+  /* Typography colors */
+  --text-primary: #111318;
+  --text-secondary: #4b5262;
+  --text-muted: #666e80;
+
+  /* Borders */
+  --border-subtle: rgb(17 19 24 / 0.09);
+  --border-strong: rgb(17 19 24 / 0.18);
+
+  /* Editorial Accent (High-contrast Deep Emerald for WCAG AA on light) */
+  --accent-primary: #047857;
+  --accent-primary-hover: #065f46;
+  --accent-surface: rgb(4 120 87 / 0.09);
+  --accent-contrast: #ffffff;
+
+  /* Status */
+  --status-success: #047857;
+  --status-danger: #dc2626;
+
+  --shadow-card: 0 1px 2px 0 rgb(17 19 24 / 0.05), 0 10px 24px -12px rgb(17 19 24 / 0.08);
+}

@@ -240,19 +240,19 @@ MyOwnPortfolio/
 
 ---
 
-### 3.4 Modern Angular Engineering Conventions
+### 3.4 Modern Angular Engineering Conventions (Angular v22+)
 
 | Area | Standard Enforced in This Repo |
 | --- | --- |
-| **Components** | 100% Standalone (no `NgModule`). Every component uses `changeDetection: ChangeDetectionStrategy.OnPush`. |
-| **Change Detection** | **Zoneless** (`provideZonelessChangeDetection()`) — `zone.js` removed from polyfills for smaller bundle and faster runtime. |
+| **Components** | 100% Standalone (`standalone: true` is implicit default in v20+) & `OnPush` (`ChangeDetectionStrategy.OnPush` is implicit default in v22+). Uses 2025 suffixless file naming (`home.ts`, `badge.ts`, `theme.ts`). |
+| **Change Detection** | **Zoneless by default** in Angular v22 — `zone.js` is completely absent for smaller bundle and deterministic updates. |
+| **Services & DI** | Prefer `@Service()` decorator (Angular v22+) + functional `inject()` everywhere instead of constructor parameter injection. |
 | **Reactivity & State** | **Signals-first**: `signal()`, `computed()`, `linkedSignal()`, `input()`, `input.required()`, `output()`, `model()`. Use `effect()` strictly for side effects (DOM/theme sync, `localStorage`), never for deriving state. |
-| **Dependency Injection** | Functional `inject()` everywhere instead of constructor parameter injection. |
-| **Template Syntax** | Built-in control flow (`@if`, `@for (...; track item.id)`, `@switch`, `@defer`) exclusively—no legacy `*ngIf` / `*ngFor`. |
+| **Template Syntax** | Built-in control flow (`@if`, `@for (...; track item.id)`, `@switch`, `@defer`) exclusively—no legacy `*ngIf` / `*ngFor` / `ngClass` / `ngStyle` / `CommonModule`. |
 | **Routing** | Lazy-loaded routes with `withViewTransitions()`, `withComponentInputBinding()`, and `withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })`. |
-| **Forms** | Strongly Typed Reactive Forms (`NonNullableFormBuilder`) with clear blur/submit validation messages and accessible `aria-describedby` error linking. |
+| **Forms** | **Signal Forms (`@angular/forms/signals`)** (stable in Angular v22+) with schema-based validation and accessible `aria-describedby` error linking. |
 | **Images** | `NgOptimizedImage` (`ngSrc`) with explicit aspect ratios to guarantee zero CLS. |
-| **SSR / Prerendering** | Build-time static prerendering (`@angular/ssr` prerender mode) so every route (`/`, `/projects`, `/projects/:slug`, `/about`, `/contact`) ships pre-rendered HTML for instant FCP and SEO. |
+| **Deployment Mode** | Pure frontend static SPA (`dist/portfolio/browser`) deployed on Vercel with `vercel.json` SPA rewrites & security headers (upgradeable to static SSG prerendering via `ng add @angular/ssr` anytime). |
 
 ---
 
