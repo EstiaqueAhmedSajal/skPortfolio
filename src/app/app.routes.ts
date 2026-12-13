@@ -9,33 +9,33 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('@features/home/home').then((m) => m.Home),
-        title: 'Sk Estiaque — Full-Stack Developer',
+        title: 'Sk. Estiaque Ahmed Sajal — Full Stack .NET Engineer',
       },
       {
         path: 'projects',
         loadComponent: () => import('@features/projects/projects').then((m) => m.Projects),
-        title: 'Projects — Sk Estiaque',
+        title: 'Projects — Sk. Estiaque Ahmed Sajal',
       },
       {
         path: 'projects/:slug',
         loadComponent: () =>
           import('@features/project-detail/project-detail').then((m) => m.ProjectDetail),
-        title: 'Case Study — Sk Estiaque',
+        title: 'Project — Sk. Estiaque Ahmed Sajal',
       },
       {
         path: 'about',
         loadComponent: () => import('@features/about/about').then((m) => m.About),
-        title: 'About — Sk Estiaque',
+        title: 'About — Sk. Estiaque Ahmed Sajal',
       },
       {
         path: 'contact',
         loadComponent: () => import('@features/contact/contact').then((m) => m.Contact),
-        title: 'Contact — Sk Estiaque',
+        title: 'Contact — Sk. Estiaque Ahmed Sajal',
       },
       {
         path: '**',
         loadComponent: () => import('@features/not-found/not-found').then((m) => m.NotFound),
-        title: '404 — Sk Estiaque',
+        title: '404 — Sk. Estiaque Ahmed Sajal',
       },
     ],
   },

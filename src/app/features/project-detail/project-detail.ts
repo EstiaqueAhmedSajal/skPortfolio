@@ -18,10 +18,7 @@ import { Badge } from '@shared/ui/badge/badge';
         </a>
 
         <header class="space-y-4">
-          <div class="flex items-center gap-3">
-            <app-badge [label]="item.category" tone="accent" />
-            <span class="font-mono text-xs text-ink-muted">{{ item.year }}</span>
-          </div>
+          <app-badge class="block" [label]="item.category" tone="accent" />
           <h1 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {{ item.title }}
           </h1>
@@ -36,31 +33,24 @@ import { Badge } from '@shared/ui/badge/badge';
 
         <section class="space-y-6 rounded-2xl border border-line bg-card p-6 sm:p-8">
           <div>
-            <h2 class="font-display text-lg font-bold">Problem</h2>
-            <p class="mt-2 leading-relaxed text-ink-secondary">{{ item.caseStudy.problem }}</p>
+            <h2 class="font-display text-lg font-bold">Overview</h2>
+            <p class="mt-2 leading-relaxed text-ink-secondary">{{ item.caseStudy.overview }}</p>
           </div>
 
           <div>
-            <h2 class="font-display text-lg font-bold">Architecture & Approach</h2>
-            <p class="mt-2 leading-relaxed text-ink-secondary">
-              {{ item.caseStudy.architecture }}
-            </p>
-          </div>
-
-          <div>
-            <h2 class="font-display text-lg font-bold">Key Technical Challenges</h2>
+            <h2 class="font-display text-lg font-bold">What I Did</h2>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-ink-secondary">
-              @for (challenge of item.caseStudy.challenges; track challenge) {
-                <li>{{ challenge }}</li>
+              @for (point of item.caseStudy.contributions; track point) {
+                <li>{{ point }}</li>
               }
             </ul>
           </div>
 
           <div>
-            <h2 class="font-display text-lg font-bold">Impact</h2>
+            <h2 class="font-display text-lg font-bold">Engineering Focus</h2>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-ink-secondary">
-              @for (metric of item.caseStudy.impact; track metric) {
-                <li>{{ metric }}</li>
+              @for (point of item.caseStudy.engineeringFocus; track point) {
+                <li>{{ point }}</li>
               }
             </ul>
           </div>

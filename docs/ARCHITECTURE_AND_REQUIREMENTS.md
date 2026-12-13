@@ -83,7 +83,7 @@ This project is a **frontend-only personal developer portfolio** built with **An
 
 | Setting | Finalized Choice | Notes |
 | --- | --- | --- |
-| **Display Name & Role** | **Sk Estiaque** — *Full-Stack Developer (Angular + Backend)* | Editable anytime in `src/app/data/profile.data.ts` |
+| **Display Name & Role** | **Sk. Estiaque Ahmed Sajal** — *Full Stack .NET Engineer* | Editable anytime in `src/app/data/profile.data.ts` |
 | **Visual Aesthetic** | **Modern Minimal Editorial + Bento Grid** | Dark-first default with seamless Light mode toggle & OS preference detection |
 | **Accent & Color System** | Semantic Design Tokens (`_tokens.css`) | Deep obsidian/charcoal surfaces, crisp editorial typography, restrained high-contrast accent |
 | **Content Strategy** | Realistic Starter Data in `src/app/data/` | Strongly-typed profile, projects, skills & experience files ready for one-place editing |

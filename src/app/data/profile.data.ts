@@ -1,30 +1,33 @@
 import { Profile } from './models/profile.model';
 
 export const PROFILE_DATA: Profile = {
-  fullName: 'Sk Estiaque',
-  role: 'Full-Stack Developer',
-  location: 'Dhaka, Bangladesh',
+  fullName: 'Sk. Estiaque Ahmed Sajal',
+  role: 'Full Stack .NET Engineer',
+  location: 'Savar, Dhaka, Bangladesh',
   availability: {
-    isAvailable: true,
-    statusText: 'Available for impactful roles & select freelance builds',
+    isAvailable: false,
+    statusText: 'Open to new opportunities',
   },
-  headline: 'Building resilient full-stack web products with precision Angular frontends.',
+  headline: 'Building and modernizing enterprise ERP and recruitment platforms.',
   subheadline:
-    'I engineer fast, accessible user interfaces in modern Angular and TypeScript backed by clean, scalable APIs and cloud-native architectures.',
+    'Full Stack .NET Engineer with 3+ years of experience in ASP.NET Core, Angular, Oracle, SQL Server, REST APIs, and event-driven integrations.',
   bio: [
-    'I am a Full-Stack Developer focused on crafting maintainable Angular applications and reliable backend services. I care deeply about architecture, performance budgets, and subtle interaction details that make software feel effortless.',
-    'From designing component systems and reactive signal-based state to modeling relational databases and APIs, I enjoy owning features end to end—from initial system design to production observability.',
+    'I am a Full Stack .NET Engineer with 3+ years of experience building and modernizing enterprise ERP and recruitment platforms. I deliver business-critical workflows across merchandising, inventory, approvals, HR, and recruitment.',
+    'My focus is on reusable frontend architecture, secure API design, database integrity, performance, and reliable IIS-based delivery. I am currently expanding into Flutter-based enterprise mobile applications and production-grade CI/CD automation.',
   ],
-  email: 'hello@skestiaque.dev',
+  email: 'sajalahmed147@gmail.com',
   resumePath: '/resume/resume.pdf',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/skestiaque', handle: '@skestiaque' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/skestiaque', handle: 'in/skestiaque' },
-    { label: 'X / Twitter', href: 'https://x.com/skestiaque', handle: '@skestiaque' },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/EstiaqueAhmedSajal',
+      handle: '@EstiaqueAhmedSajal',
+    },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/estiaque', handle: 'in/estiaque' },
   ],
   highlights: [
-    { label: 'Focus', value: 'Angular + Full-Stack' },
-    { label: 'Architecture', value: 'Signals · Zoneless · Clean APIs' },
-    { label: 'Quality Bar', value: 'WCAG AA · 95+ Lighthouse' },
+    { label: 'Experience', value: '3+ years' },
+    { label: 'Core Stack', value: 'ASP.NET Core · Angular · Oracle' },
+    { label: 'Domain', value: 'Enterprise ERP & Recruitment' },
   ],
 };

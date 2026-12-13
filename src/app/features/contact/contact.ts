@@ -12,8 +12,7 @@ import { PROFILE_DATA } from '@data/profile.data';
           Let&apos;s build something meaningful.
         </h1>
         <p class="text-ink-secondary">
-          Reach out directly via email or social channels. Web3Forms serverless submission is
-          configured in <code class="font-mono text-xs">src/environments/environment.ts</code>.
+          Reach out directly by email, or connect with me on GitHub and LinkedIn.
         </p>
       </header>
 
@@ -42,6 +41,24 @@ import { PROFILE_DATA } from '@data/profile.data';
           </button>
         </div>
       </div>
+
+      <ul class="grid gap-4 sm:grid-cols-2">
+        @for (social of profile.socials; track social.label) {
+          <li>
+            <a
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-2xl border border-line bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
+            >
+              <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                {{ social.label }}
+              </span>
+              <span class="mt-1 block font-medium break-words text-ink">{{ social.handle }}</span>
+            </a>
+          </li>
+        }
+      </ul>
     </section>
   `,
 })

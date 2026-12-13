@@ -1,10 +1,9 @@
-export type ProjectCategory = 'Full-Stack' | 'Frontend' | 'Backend & APIs' | 'Developer Tooling';
+export type ProjectCategory = 'Enterprise ERP' | 'Recruitment' | 'Integration & Mobile';
 
 export interface ProjectCaseStudy {
-  readonly problem: string;
-  readonly architecture: string;
-  readonly challenges: readonly string[];
-  readonly impact: readonly string[];
+  readonly overview: string;
+  readonly contributions: readonly string[];
+  readonly engineeringFocus: readonly string[];
 }
 
 export interface Project {
@@ -14,10 +13,7 @@ export interface Project {
   readonly tagline: string;
   readonly summary: string;
   readonly category: ProjectCategory;
-  readonly year: number;
   readonly featured: boolean;
   readonly stack: readonly string[];
-  readonly liveUrl?: string;
-  readonly repoUrl?: string;
   readonly caseStudy: ProjectCaseStudy;
 }

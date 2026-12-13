@@ -44,6 +44,13 @@ import { Badge } from '@shared/ui/badge/badge';
         >
           Get in Touch
         </a>
+        <a
+          [href]="profile.resumePath"
+          download="Sk-Estiaque-Ahmed-Sajal-CV.pdf"
+          class="inline-flex items-center rounded-xl border border-line bg-card px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-card-hover"
+        >
+          Download Resume
+        </a>
       </div>
     </section>
 
@@ -62,7 +69,10 @@ import { Badge } from '@shared/ui/badge/badge';
       <div class="flex items-end justify-between gap-4">
         <div>
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Selected Work</p>
-          <h2 id="featured-projects-heading" class="mt-1 font-display text-2xl font-bold sm:text-3xl">
+          <h2
+            id="featured-projects-heading"
+            class="mt-1 font-display text-2xl font-bold sm:text-3xl"
+          >
             Featured Projects
           </h2>
         </div>
@@ -80,10 +90,7 @@ import { Badge } from '@shared/ui/badge/badge';
             class="group flex flex-col justify-between rounded-2xl border border-line bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
           >
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <app-badge [label]="project.category" tone="accent" />
-                <span class="font-mono text-xs text-ink-muted">{{ project.year }}</span>
-              </div>
+              <app-badge class="block" [label]="project.category" tone="accent" />
 
               <h3 class="font-display text-xl font-bold text-ink">
                 <a
@@ -112,11 +119,18 @@ import { Badge } from '@shared/ui/badge/badge';
       <div class="rounded-2xl border border-line bg-card p-6 lg:col-span-5">
         <p class="font-mono text-xs uppercase tracking-wider text-accent">Core Stack</p>
         <h2 class="mt-1 font-display text-xl font-bold">Technologies</h2>
-        <div class="mt-4 flex flex-wrap gap-2">
-          @for (skill of skills; track skill.name) {
-            <app-badge [label]="skill.name" [tone]="skill.level === 'Core' ? 'accent' : 'neutral'" />
+        <dl class="mt-4 space-y-4">
+          @for (group of skills; track group.category) {
+            <div>
+              <dt class="text-xs font-medium text-ink-muted">{{ group.category }}</dt>
+              <dd class="mt-2 flex flex-wrap gap-1.5">
+                @for (item of group.items; track item) {
+                  <app-badge [label]="item" />
+                }
+              </dd>
+            </div>
           }
-        </div>
+        </dl>
       </div>
 
       <div class="rounded-2xl border border-line bg-card p-6 lg:col-span-7">

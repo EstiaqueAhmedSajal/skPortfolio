@@ -8,3 +8,12 @@ export interface ExperienceItem {
   readonly achievements: readonly string[];
   readonly stack: readonly string[];
 }
+
+export interface EducationItem {
+  readonly id: string;
+  readonly degree: string;
+  readonly institution: string;
+  readonly location: string;
+  readonly period: string;
+  readonly result?: string;
+}

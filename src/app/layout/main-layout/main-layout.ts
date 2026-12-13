@@ -25,7 +25,9 @@ interface NavItem {
         class="sticky top-0 z-40 border-b border-line backdrop-blur-md"
         [style.background-color]="'var(--surface-glass)'"
       >
-        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div
+          class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-8"
+        >
           <a
             routerLink="/"
             class="flex items-center gap-2 font-display text-base font-bold tracking-tight text-ink transition-opacity hover:opacity-80"
@@ -34,7 +36,10 @@ interface NavItem {
             <span>{{ profile.fullName }}</span>
           </a>
 
-          <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2">
+          <nav
+            aria-label="Primary navigation"
+            class="order-last -mx-3 flex w-[calc(100%+1.5rem)] items-center justify-between sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-2"
+          >
             @for (item of navItems; track item.path) {
               <a
                 [routerLink]="item.path"
@@ -45,21 +50,21 @@ interface NavItem {
                 {{ item.label }}
               </a>
             }
-
-            <button
-              type="button"
-              (click)="theme.toggle()"
-              [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
-              [attr.aria-pressed]="theme.isDark()"
-              class="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-sm text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
-            >
-              @if (theme.isDark()) {
-                <span aria-hidden="true">☀</span>
-              } @else {
-                <span aria-hidden="true">☾</span>
-              }
-            </button>
           </nav>
+
+          <button
+            type="button"
+            (click)="theme.toggle()"
+            [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+            [attr.aria-pressed]="theme.isDark()"
+            class="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-sm text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+          >
+            @if (theme.isDark()) {
+              <span aria-hidden="true">☀</span>
+            } @else {
+              <span aria-hidden="true">☾</span>
+            }
+          </button>
         </div>
       </header>
 

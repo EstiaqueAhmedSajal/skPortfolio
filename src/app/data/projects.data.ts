@@ -2,86 +2,72 @@ import { Project } from './models/project.model';
 
 export const PROJECTS_DATA: readonly Project[] = [
   {
-    id: 'proj-pulseboard',
-    slug: 'pulseboard-analytics',
-    title: 'PulseBoard Analytics',
-    tagline: 'Real-time operational telemetry & SaaS metrics workspace.',
+    id: 'proj-erp',
+    slug: 'enterprise-erp-modernization',
+    title: 'Enterprise ERP Modernization',
+    tagline: 'Multi-department ERP workflows, from merchandising to inventory.',
     summary:
-      'A high-throughput analytics platform built with standalone Angular Signals and a Node.js/PostgreSQL ingestion pipeline supporting sub-second dashboard filtering.',
-    category: 'Full-Stack',
-    year: 2026,
+      'Enhanced ERP workflows for merchandising, purchase approvals, materials, inventory issue/return, and reporting, with a focus on data integrity and dependable search.',
+    category: 'Enterprise ERP',
     featured: true,
-    stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Redis'],
-    liveUrl: 'https://example.com/pulseboard',
-    repoUrl: 'https://github.com/skestiaque/pulseboard',
+    stack: ['ASP.NET Core', 'Angular', 'Oracle', 'RxJS', 'PrimeNG'],
     caseStudy: {
-      problem:
-        'Operations teams struggled with sluggish legacy reporting dashboards that froze when filtering tens of thousands of time-series events.',
-      architecture:
-        'Designed a zoneless Angular frontend with signal-driven filter state, virtualized tables, and server-side aggregated materialized views cached in Redis.',
-      challenges: [
-        'Eliminated unnecessary chart re-renders during live stream updates using fine-grained computed signals.',
-        'Enforced strict API contract validation across frontend and backend via shared TypeScript schemas.',
+      overview:
+        'An enterprise ERP supporting merchandising, purchase approvals, materials, inventory issue/return, reporting, and operational collaboration across multiple departments.',
+      contributions: [
+        'Enhanced multi-department workflows end to end, from the Angular UI to Oracle-backed persistence.',
+        'Introduced reusable request models and frontend data pipelines for debounced server-side search and cancellation-safe loading.',
+        'Applied parameterized filtering, deterministic sorting, and consistent exports.',
       ],
-      impact: [
-        'Cut median dashboard filter interaction latency from 680ms to under 45ms.',
-        'Reduced initial JavaScript bundle size by 41% via route lazy loading and @defer blocks.',
+      engineeringFocus: [
+        'Defensive validation and row-level data integrity rules for transaction-oriented workflows.',
+        'Concurrency-aware design and clear exception propagation across system boundaries.',
       ],
     },
   },
   {
-    id: 'proj-meridian-commerce',
-    slug: 'meridian-commerce-engine',
-    title: 'Meridian Commerce',
-    tagline: 'Modular multi-vendor storefront & inventory console.',
+    id: 'proj-recruitment',
+    slug: 'recruitment-process-platform',
+    title: 'Recruitment Process Platform',
+    tagline: 'Requisition-to-offer hiring workflows with server-enforced rules.',
     summary:
-      'End-to-end e-commerce administration and storefront suite featuring optimistic cart updates, role-based access control, and automated Stripe webhook reconciliation.',
-    category: 'Full-Stack',
-    year: 2025,
+      'Developed requisition, candidate, interview, offer, and access-control features with reusable UI components and server-enforced workflow rules.',
+    category: 'Recruitment',
     featured: true,
-    stack: ['Angular', 'NestJS', 'PostgreSQL', 'Stripe', 'Docker'],
-    liveUrl: 'https://example.com/meridian',
-    repoUrl: 'https://github.com/skestiaque/meridian-commerce',
+    stack: ['ASP.NET Core', 'Angular', 'Oracle', 'JWT', 'IIS'],
     caseStudy: {
-      problem:
-        'Growing merchants needed a single unified workspace to manage multi-warehouse inventory without race conditions during flash sales.',
-      architecture:
-        'Built a feature-sliced Angular workspace paired with a modular NestJS API using transactional row locking and idempotent payment webhooks.',
-      challenges: [
-        'Implemented optimistic UI updates with deterministic rollback on stock contention.',
-        'Built keyboard-accessible data tables and command-palette order lookup for power users.',
+      overview:
+        'A recruitment platform covering the hiring process across requisitions, candidates, interviews, offers, and access control.',
+      contributions: [
+        'Developed requisition, candidate, interview, offer, and access-control features.',
+        'Built reusable UI components backed by server-enforced workflow rules.',
       ],
-      impact: [
-        'Zero oversell incidents across simulated 500 req/s flash-sale load tests.',
-        'Improved operator order-fulfillment speed by 32% with keyboard-first workflows.',
+      engineeringFocus: [
+        'Environment-specific configuration, session validation, and permission management.',
+        'Browser compatibility and IIS deployment automation for production readiness.',
       ],
     },
   },
   {
-    id: 'proj-tokenforge',
-    slug: 'tokenforge-design-system',
-    title: 'TokenForge UI',
-    tagline: 'Accessible Angular design-token studio & component kit.',
+    id: 'proj-integration-mobile',
+    slug: 'enterprise-integration-mobile-approval',
+    title: 'Enterprise Integration & Mobile Approval Initiative',
+    tagline: 'Event-driven ERP integration and a secure Android approval design.',
     summary:
-      'An interactive design system explorer that previews semantic light/dark color tokens, verifies WCAG AA/AAA contrast ratios live, and exports Tailwind v4 CSS variables.',
-    category: 'Frontend',
-    year: 2025,
+      'Implemented typed event payloads and callback dispatch between ERP and external systems, and designed a secure Android approval experience around existing ERP APIs.',
+    category: 'Integration & Mobile',
     featured: true,
-    stack: ['Angular', 'Tailwind CSS v4', 'CSS Custom Properties', 'Vitest'],
-    liveUrl: 'https://example.com/tokenforge',
-    repoUrl: 'https://github.com/skestiaque/tokenforge-ui',
+    stack: ['Kafka', 'MediatR', 'Flutter', 'FCM', 'JWT'],
     caseStudy: {
-      problem:
-        'Designers and engineers repeatedly drifted on color contrast and spacing values across multiple Angular apps.',
-      architecture:
-        'Created a pure-signal token engine backed by CSS Custom Properties with instant live contrast auditing and zero runtime style overhead.',
-      challenges: [
-        'Ensured every interactive primitive passed automated Axe accessibility and keyboard focus-trap tests.',
-        'Crafted fluid, interruptible micro-interactions respecting prefers-reduced-motion.',
+      overview:
+        'An initiative to connect ERP with external business systems through events, and to bring approvals to Android by reusing existing ERP APIs.',
+      contributions: [
+        'Implemented typed event payloads and callback-dispatch flows for reliable integration without exposing internal data structures.',
+        'Designed a secure Android approval experience around existing ERP APIs.',
       ],
-      impact: [
-        'Adopted as the baseline token kit for 4 internal web applications.',
-        'Achieved 100/100 Lighthouse Accessibility and Best Practices scores.',
+      engineeringFocus: [
+        'Approval-state validation and token lifecycle.',
+        'Notification delivery and auditable rejection handling.',
       ],
     },
   },

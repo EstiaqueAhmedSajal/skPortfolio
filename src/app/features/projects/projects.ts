@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '@core/services/seo';
+import { PROFILE_DATA } from '@data/profile.data';
 import { ProjectCategory } from '@data/models/project.model';
 import { PROJECTS_DATA } from '@data/projects.data';
 import { Badge } from '@shared/ui/badge/badge';
@@ -16,8 +17,7 @@ type FilterOption = 'All' | ProjectCategory;
         <p class="font-mono text-xs uppercase tracking-wider text-accent">Portfolio Archive</p>
         <h1 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Projects</h1>
         <p class="max-w-2xl text-ink-secondary">
-          Selected full-stack and frontend engineering case studies built with clean architecture
-          and measurable performance outcomes.
+          Selected enterprise ERP, recruitment, and integration work.
         </p>
       </header>
 
@@ -47,10 +47,7 @@ type FilterOption = 'All' | ProjectCategory;
             class="flex flex-col justify-between rounded-2xl border border-line bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
           >
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <app-badge [label]="project.category" tone="accent" />
-                <span class="font-mono text-xs text-ink-muted">{{ project.year }}</span>
-              </div>
+              <app-badge class="block" [label]="project.category" tone="accent" />
               <h2 class="font-display text-xl font-bold">
                 <a [routerLink]="['/projects', project.slug]" class="hover:text-accent">
                   {{ project.title }}
@@ -69,7 +66,7 @@ type FilterOption = 'All' | ProjectCategory;
                 [routerLink]="['/projects', project.slug]"
                 class="inline-flex text-sm font-semibold text-accent hover:text-accent-hover"
               >
-                Read case study &rarr;
+                View details &rarr;
               </a>
             </div>
           </article>
@@ -81,7 +78,10 @@ type FilterOption = 'All' | ProjectCategory;
 export class Projects {
   private readonly seo = inject(SeoService);
 
-  protected readonly categories: readonly FilterOption[] = ['All', 'Full-Stack', 'Frontend'];
+  protected readonly categories: readonly FilterOption[] = [
+    'All',
+    ...new Set(PROJECTS_DATA.map((project) => project.category)),
+  ];
   protected readonly selectedCategory = signal<FilterOption>('All');
   protected readonly filteredProjects = computed(() => {
     const active = this.selectedCategory();
@@ -94,7 +94,7 @@ export class Projects {
   constructor() {
     this.seo.update({
       title: 'Projects',
-      description: 'Case studies and engineering projects by Sk Estiaque.',
+      description: `Enterprise engineering projects by ${PROFILE_DATA.fullName}.`,
     });
   }
 }
