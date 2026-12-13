@@ -9,10 +9,10 @@ import { Badge } from '@shared/ui/badge/badge';
   imports: [RouterLink, Badge],
   template: `
     @if (project(); as item) {
-      <article class="mx-auto max-w-3xl space-y-10">
+      <article class="mx-auto max-w-3xl space-y-6 sm:space-y-8">
         <a
           routerLink="/projects"
-          class="inline-flex text-sm font-medium text-ink-secondary hover:text-accent"
+          class="inline-flex min-h-11 items-center text-sm font-medium text-ink-secondary hover:text-accent"
         >
           &larr; Back to projects
         </a>
@@ -31,7 +31,7 @@ import { Badge } from '@shared/ui/badge/badge';
           </div>
         </header>
 
-        <section class="space-y-6 rounded-2xl border border-line bg-card p-6 sm:p-8">
+        <section class="space-y-6 rounded-2xl border border-line bg-card p-5 sm:p-8">
           <div>
             <h2 class="font-display text-lg font-bold">Overview</h2>
             <p class="mt-2 leading-relaxed text-ink-secondary">{{ item.caseStudy.overview }}</p>

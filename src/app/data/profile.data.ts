@@ -16,6 +16,12 @@ export const PROFILE_DATA: Profile = {
     'My focus is on reusable frontend architecture, secure API design, database integrity, performance, and reliable IIS-based delivery. I am currently expanding into Flutter-based enterprise mobile applications and production-grade CI/CD automation.',
   ],
   email: 'sajalahmed147@gmail.com',
+  photo: {
+    src: '/images/profile.webp',
+    alt: 'Portrait of Sk. Estiaque Ahmed Sajal',
+    width: 800,
+    height: 1000,
+  },
   resumePath: '/resume/resume.pdf',
   socials: [
     {

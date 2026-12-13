@@ -16,13 +16,13 @@ import { PROFILE_DATA } from '@data/profile.data';
         </p>
       </header>
 
-      <div class="rounded-2xl border border-line bg-card p-6 space-y-4">
+      <div class="rounded-2xl border border-line bg-card p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Direct Email</p>
             <a
               [href]="'mailto:' + profile.email"
-              class="mt-1 inline-block font-display text-lg font-bold text-ink hover:text-accent"
+              class="inline-flex min-h-11 items-center font-display text-lg font-bold break-all text-ink hover:text-accent"
             >
               {{ profile.email }}
             </a>
@@ -31,7 +31,7 @@ import { PROFILE_DATA } from '@data/profile.data';
           <button
             type="button"
             (click)="copyEmail()"
-            class="rounded-xl border border-line bg-elevated px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-card-hover"
+            class="min-h-11 rounded-xl border border-line bg-elevated px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-card-hover"
           >
             @if (copied()) {
               Copied!
@@ -49,7 +49,7 @@ import { PROFILE_DATA } from '@data/profile.data';
               [href]="social.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-2xl border border-line bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
+              class="block rounded-2xl border border-line bg-card p-5 sm:p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
             >
               <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">
                 {{ social.label }}

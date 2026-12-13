@@ -21,6 +21,12 @@ export interface Profile {
   readonly subheadline: string;
   readonly bio: readonly string[];
   readonly email: string;
+  readonly photo: {
+    readonly src: string;
+    readonly alt: string;
+    readonly width: number;
+    readonly height: number;
+  };
   readonly resumePath: string;
   readonly socials: readonly SocialLink[];
   readonly highlights: readonly ProfileHighlight[];

@@ -28,7 +28,7 @@ type FilterOption = 'All' | ProjectCategory;
             role="tab"
             [attr.aria-selected]="selectedCategory() === category"
             (click)="selectedCategory.set(category)"
-            class="rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors"
+            class="min-h-11 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors sm:min-h-9"
             [class.border-accent]="selectedCategory() === category"
             [class.bg-accent-soft]="selectedCategory() === category"
             [class.text-accent]="selectedCategory() === category"
@@ -44,12 +44,15 @@ type FilterOption = 'All' | ProjectCategory;
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         @for (project of filteredProjects(); track project.id) {
           <article
-            class="flex flex-col justify-between rounded-2xl border border-line bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
+            class="relative flex flex-col justify-between rounded-2xl border border-line bg-card p-5 sm:p-6 transition-colors hover:border-line-strong hover:bg-card-hover"
           >
             <div class="space-y-3">
               <app-badge class="block" [label]="project.category" tone="accent" />
               <h2 class="font-display text-xl font-bold">
-                <a [routerLink]="['/projects', project.slug]" class="hover:text-accent">
+                <a
+                  [routerLink]="['/projects', project.slug]"
+                  class="after:absolute after:inset-0 after:rounded-2xl hover:text-accent"
+                >
                   {{ project.title }}
                 </a>
               </h2>

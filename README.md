@@ -1,59 +1,71 @@
-# Portfolio
+# Sk. Estiaque Ahmed Sajal — Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Personal portfolio of a Full Stack .NET Engineer working on enterprise ERP and recruitment platforms with ASP.NET Core, Angular, Oracle, and SQL Server.
 
-## Development server
+[GitHub](https://github.com/EstiaqueAhmedSajal) · [LinkedIn](https://linkedin.com/in/estiaque)
 
-To start a local development server, run:
+## Pages
 
-```bash
-ng serve
-```
+| Route             | Content                                              |
+| ----------------- | ---------------------------------------------------- |
+| `/`               | Introduction, featured projects, skills, experience  |
+| `/projects`       | Project list with category filter                    |
+| `/projects/:slug` | Project overview, contributions, engineering focus   |
+| `/about`          | Bio, full experience, education, and resume download |
+| `/contact`        | Email (with one-click copy), GitHub, and LinkedIn    |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Dark theme by default, with a light theme toggle that is remembered between visits.
 
-## Code scaffolding
+## Tech stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 22 (standalone components, signals, lazy-loaded routes) and TypeScript
+- Tailwind CSS 4 with design tokens in `src/styles/_tokens.css`
+- Vitest, ESLint, and Prettier
+- Vercel configuration in `vercel.json`
 
-```bash
-ng generate component component-name
-```
+## Getting started
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requires Node.js 22.22.3+ (22.x), 24.15+ (24.x), or 26+.
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open <http://localhost:4200>.
 
-## Running unit tests
+| Command         | Purpose                              |
+| --------------- | ------------------------------------ |
+| `npm start`     | Start the development server         |
+| `npm run build` | Create a production build in `dist/` |
+| `npm test`      | Run unit tests                       |
+| `npm run lint`  | Run ESLint                           |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Updating content
 
-```bash
-ng test
+All content lives in typed files, so no template changes are needed:
+
+| File                              | Content                                          |
+| --------------------------------- | ------------------------------------------------ |
+| `src/app/data/profile.data.ts`    | Name, role, bio, email, social links, highlights |
+| `src/app/data/experience.data.ts` | Work experience                                  |
+| `src/app/data/education.data.ts`  | Education                                        |
+| `src/app/data/projects.data.ts`   | Projects                                         |
+| `src/app/data/skills.data.ts`     | Skill groups                                     |
+| `public/images/profile.webp`      | Profile photo (800 × 1000)                       |
+| `public/resume/resume.pdf`        | Downloadable resume (publicly accessible)        |
+
+The role also appears in the page titles in `src/app/app.routes.ts` and `src/index.html`.
+
+## Project structure
+
+```text
+src/app/
+├── core/       Theme, SEO, and motion services
+├── data/       Content and its TypeScript models
+├── features/   Home, projects, about, contact, and 404 pages
+├── layout/     Header, navigation, and footer
+└── shared/     Reusable UI components
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+More detail: [Architecture and requirements](docs/ARCHITECTURE_AND_REQUIREMENTS.md)
